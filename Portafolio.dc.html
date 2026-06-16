@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<title>4PIX — Diseño que hace que te elijan</title>
+<meta name="description" content="Estudio de diseño especializado en logos, ilustración y diseño web UX/UI. Trabajo que hace que te elijan." />
+<meta property="og:title" content="4PIX — Diseño que hace que te elijan" />
+<meta property="og:description" content="Logos, ilustración y diseño web que convierte. Mira el trabajo y trabajemos juntos." />
+<meta property="og:type" content="website" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased;}
+  body{margin:0;background:#0B0B0D;color:#F5F3EE;font-family:'Inter',system-ui,sans-serif;}
+  ::selection{background:#D7FF3E;color:#0B0B0D;}
+  @keyframes heroIn{from{opacity:0;transform:translateY(40px);}to{opacity:1;transform:translateY(0);}}
+  @keyframes scan{0%{transform:translateY(-100%);}100%{transform:translateY(900%);}}
+  @keyframes spinSlow{to{transform:rotate(360deg);}}
+  /* === RESPONSIVE === */
+  @media (max-width:900px){
+    #nav-links{display:none !important;}
+    #nav-cta{display:none !important;}
+    #burger{display:flex !important;}
+    #hero-grid{grid-template-columns:1fr !important;}
+    #hero-aside{display:none !important;}
+    #gallery-grid{grid-template-columns:1fr !important;}
+    [data-card]{grid-column:auto !important;grid-row:auto !important;min-height:280px !important;}
+    #services-grid{grid-template-columns:1fr !important;}
+    #pricing-grid{grid-template-columns:1fr !important;}
+    #testi-grid{grid-template-columns:1fr !important;}
+    #contact-grid{grid-template-columns:1fr !important;}
+  }
+  @media (min-width:901px) and (max-width:1180px){
+    #gallery-grid [data-card="3"]{grid-row:span 1 !important;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none !important;transition:none !important;}
+    #cursor-dot{display:none !important;}
+    [data-reveal]{opacity:1 !important;transform:none !important;}
+  }
+</style>
+</helmet>
+
+<!-- ============ CURSOR PERSONALIZADO (sutil) ============ -->
+<div id="cursor-dot" style="position:fixed;top:0;left:0;width:8px;height:8px;border-radius:50%;background:#D7FF3E;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:width .18s cubic-bezier(0.22,1,0.36,1),height .18s cubic-bezier(0.22,1,0.36,1),background .18s,opacity .2s;opacity:0;mix-blend-mode:difference;"></div>
+
+<div style="position:relative;width:100%;overflow-x:hidden;">
+
+<!-- ============ NAVBAR ============ -->
+<nav id="nav" style="position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:center;justify-content:space-between;padding:18px clamp(20px,5vw,56px);backdrop-filter:blur(14px);background:rgba(11,11,13,0.55);border-bottom:1px solid #1E1E22;">
+  <a href="#top" data-cursor style="font-family:'Space Grotesk';font-weight:700;font-size:1.15rem;letter-spacing:-0.02em;color:#F5F3EE;text-decoration:none;display:flex;align-items:center;gap:10px;">
+    <span style="width:11px;height:11px;background:#D7FF3E;border-radius:2px;display:inline-block;transform:rotate(45deg);"></span>
+    4PIX
+  </a>
+  <div id="nav-links" style="display:flex;align-items:center;gap:36px;">
+    <a href="#work" data-cursor style="color:#9A9AA2;text-decoration:none;font-size:0.95rem;font-weight:500;transition:color .2s;" style-hover="color:#F5F3EE;">Trabajo</a>
+    <a href="#services" data-cursor style="color:#9A9AA2;text-decoration:none;font-size:0.95rem;font-weight:500;transition:color .2s;" style-hover="color:#F5F3EE;">Servicios</a>
+    <a href="#pricing" data-cursor style="color:#9A9AA2;text-decoration:none;font-size:0.95rem;font-weight:500;transition:color .2s;" style-hover="color:#F5F3EE;">Precios</a>
+    <a href="#contact" data-cursor style="color:#9A9AA2;text-decoration:none;font-size:0.95rem;font-weight:500;transition:color .2s;" style-hover="color:#F5F3EE;">Contacto</a>
+  </div>
+  <a id="nav-cta" href="#contact" data-cursor data-magnetic style="display:inline-flex;align-items:center;gap:8px;background:#D7FF3E;color:#0B0B0D;text-decoration:none;font-weight:600;font-size:0.92rem;padding:11px 22px;border-radius:100px;transition:transform .25s cubic-bezier(0.22,1,0.36,1),box-shadow .25s;" style-hover="box-shadow:0 0 0 4px rgba(215,255,62,0.18);">Hablemos</a>
+  <!-- Hamburguesa (solo móvil) -->
+  <button id="burger" onClick="{{ toggleMenu }}" aria-label="Abrir menú" style="display:none;flex-direction:column;justify-content:center;gap:5px;width:44px;height:44px;background:transparent;border:1px solid #1E1E22;border-radius:10px;cursor:pointer;padding:0;align-items:center;">
+    <span style="width:18px;height:2px;background:#F5F3EE;display:block;"></span>
+    <span style="width:18px;height:2px;background:#F5F3EE;display:block;"></span>
+  </button>
+</nav>
+
+<!-- ============ MENÚ MÓVIL ============ -->
+<sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
+  <div style="position:fixed;inset:0;z-index:300;background:#0B0B0D;display:flex;flex-direction:column;padding:24px clamp(20px,5vw,56px);animation:heroIn .35s cubic-bezier(0.22,1,0.36,1) both;">
+    <div style="display:flex;align-items:center;justify-content:space-between;">
+      <span style="font-family:'Space Grotesk';font-weight:700;font-size:1.15rem;">4PIX</span>
+      <button onClick="{{ closeMenu }}" aria-label="Cerrar menú" style="width:44px;height:44px;background:transparent;border:1px solid #1E1E22;border-radius:10px;color:#F5F3EE;font-size:1.4rem;cursor:pointer;">×</button>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:8px;margin-top:48px;">
+      <a href="#work" onClick="{{ closeMenu }}" style="font-family:'Space Grotesk';font-size:2.4rem;font-weight:600;color:#F5F3EE;text-decoration:none;padding:10px 0;border-bottom:1px solid #1E1E22;">Trabajo</a>
+      <a href="#services" onClick="{{ closeMenu }}" style="font-family:'Space Grotesk';font-size:2.4rem;font-weight:600;color:#F5F3EE;text-decoration:none;padding:10px 0;border-bottom:1px solid #1E1E22;">Servicios</a>
+      <a href="#pricing" onClick="{{ closeMenu }}" style="font-family:'Space Grotesk';font-size:2.4rem;font-weight:600;color:#F5F3EE;text-decoration:none;padding:10px 0;border-bottom:1px solid #1E1E22;">Precios</a>
+      <a href="#contact" onClick="{{ closeMenu }}" style="font-family:'Space Grotesk';font-size:2.4rem;font-weight:600;color:#F5F3EE;text-decoration:none;padding:10px 0;border-bottom:1px solid #1E1E22;">Contacto</a>
+    </div>
+    <a href="#contact" onClick="{{ closeMenu }}" style="margin-top:auto;text-align:center;background:#D7FF3E;color:#0B0B0D;text-decoration:none;font-weight:600;padding:16px;border-radius:100px;">Hablemos</a>
+  </div>
+</sc-if>
+
+<!-- ============ HERO ============ -->
+<header id="top" style="position:relative;padding:clamp(140px,18vh,200px) clamp(20px,5vw,56px) clamp(70px,10vh,120px);max-width:1320px;margin:0 auto;">
+  <div id="hero-grid" style="display:grid;grid-template-columns:1.55fr 1fr;gap:48px;align-items:end;">
+    <div>
+      <div style="display:inline-flex;align-items:center;gap:10px;border:1px solid #1E1E22;border-radius:100px;padding:7px 16px;margin-bottom:28px;animation:heroIn .6s cubic-bezier(0.22,1,0.36,1) both;">
+        <span style="width:7px;height:7px;border-radius:50%;background:#D7FF3E;display:inline-block;"></span>
+        <span style="font-size:0.82rem;color:#9A9AA2;letter-spacing:0.04em;">Estudio de diseño · Logos · Ilustración · Web</span>
+      </div>
+      <h1 style="font-family:'Space Grotesk';font-weight:700;font-size:clamp(2.5rem,7vw,6rem);line-height:0.96;letter-spacing:-0.03em;margin:0;text-wrap:balance;animation:heroIn .7s cubic-bezier(0.22,1,0.36,1) .08s both;">
+        Diseño que hace<br/>que <span style="color:#D7FF3E;">te elijan.</span>
+      </h1>
+      <p style="max-width:46ch;color:#9A9AA2;font-size:clamp(1rem,1.3vw,1.18rem);line-height:1.6;margin:28px 0 0;animation:heroIn .7s cubic-bezier(0.22,1,0.36,1) .16s both;">
+        Identidad, ilustración y producto digital con criterio. Menos ruido, más decisiones. Hagamos que tu marca destaque.
+      </p>
+      <div style="display:flex;flex-wrap:wrap;gap:14px;margin-top:38px;animation:heroIn .7s cubic-bezier(0.22,1,0.36,1) .24s both;">
+        <a href="#contact" data-cursor data-magnetic style="display:inline-flex;align-items:center;gap:10px;background:#D7FF3E;color:#0B0B0D;text-decoration:none;font-weight:600;font-size:1rem;padding:16px 30px;border-radius:100px;transition:transform .25s cubic-bezier(0.22,1,0.36,1),box-shadow .25s;" style-hover="box-shadow:0 0 0 5px rgba(215,255,62,0.16);">Trabajemos juntos <span style="font-family:'Space Grotesk';">→</span></a>
+        <a href="#work" data-cursor style="display:inline-flex;align-items:center;gap:10px;background:transparent;color:#F5F3EE;text-decoration:none;font-weight:500;font-size:1rem;padding:16px 30px;border:1px solid #1E1E22;border-radius:100px;transition:border-color .25s,color .25s;" style-hover="border-color:#F5F3EE;">Ver trabajo</a>
+      </div>
+    </div>
+    <!-- Detalle decorativo asimétrico + parallax -->
+    <aside id="hero-aside" style="position:relative;height:340px;">
+      <div data-parallax="0.06" style="position:absolute;right:0;bottom:0;width:240px;height:240px;border-radius:50%;border:1px solid #1E1E22;display:flex;align-items:center;justify-content:center;">
+        <div style="width:150px;height:150px;border-radius:50%;border:1px dashed #1E1E22;animation:spinSlow 24s linear infinite;display:flex;align-items:center;justify-content:center;">
+          <span style="width:14px;height:14px;background:#D7FF3E;border-radius:3px;transform:rotate(45deg);"></span>
+        </div>
+      </div>
+      <div data-parallax="0.12" style="position:absolute;right:170px;top:10px;font-family:'Space Grotesk';font-size:5.5rem;font-weight:700;color:#16161A;line-height:0.8;user-select:none;">©</div>
+      <div data-parallax="0.04" style="position:absolute;left:0;top:90px;writing-mode:vertical-rl;font-family:monospace;font-size:0.72rem;color:#9A9AA2;letter-spacing:0.25em;">EST. 2024 · MADE TO BE PICKED</div>
+    </aside>
+  </div>
+  <!-- Marquee sutil de capacidades -->
+  <div style="margin-top:clamp(60px,9vh,110px);border-top:1px solid #1E1E22;border-bottom:1px solid #1E1E22;padding:20px 0;display:flex;flex-wrap:wrap;gap:14px 40px;align-items:center;color:#9A9AA2;font-family:monospace;font-size:0.8rem;letter-spacing:0.12em;">
+    <span>BRANDING</span><span style="color:#D7FF3E;">/</span>
+    <span>SISTEMAS DE IDENTIDAD</span><span style="color:#D7FF3E;">/</span>
+    <span>ILUSTRACIÓN EDITORIAL</span><span style="color:#D7FF3E;">/</span>
+    <span>UX / UI</span><span style="color:#D7FF3E;">/</span>
+    <span>MOTION</span>
+  </div>
+</header>
+
+<!-- ============ GALERÍA / TRABAJO ============ -->
+<section id="work" style="padding:clamp(70px,11vh,140px) clamp(20px,5vw,56px);max-width:1320px;margin:0 auto;">
+  <div data-reveal style="opacity:0;transform:translateY(28px);transition:opacity .7s cubic-bezier(0.22,1,0.36,1),transform .7s cubic-bezier(0.22,1,0.36,1);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:44px;">
+    <div>
+      <span style="font-family:monospace;font-size:0.8rem;color:#D7FF3E;letter-spacing:0.18em;">01 — TRABAJO</span>
+      <h2 style="font-family:'Space Grotesk';font-weight:700;font-size:clamp(2rem,4vw,3.5rem);letter-spacing:-0.02em;margin:14px 0 0;">Casos seleccionados</h2>
+    </div>
+    <!-- FILTROS -->
+    <div style="display:flex;flex-wrap:wrap;gap:8px;">
+      <button data-filter-btn data-cat="all" onClick="{{ filter }}" style="background:#D7FF3E;color:#0B0B0D;border:1px solid #D7FF3E;border-radius:100px;padding:10px 20px;font-weight:600;font-size:0.9rem;cursor:pointer;transition:all .2s;">Todos</button>
+      <button data-filter-btn data-cat="logo" onClick="{{ filter }}" style="background:transparent;color:#9A9AA2;border:1px solid #1E1E22;border-radius:100px;padding:10px 20px;font-weight:600;font-size:0.9rem;cursor:pointer;transition:all .2s;">Logos</button>
+      <button data-filter-btn data-cat="illu" onClick="{{ filter }}" style="background:transparent;color:#9A9AA2;border:1px solid #1E1E22;border-radius:100px;padding:10px 20px;font-weight:600;font-size:0.9rem;cursor:pointer;transition:all .2s;">Ilustraciones</button>
+      <button data-filter-btn data-cat="web" onClick="{{ filter }}" style="background:transparent;color:#9A9AA2;border:1px solid #1E1E22;border-radius:100px;padding:10px 20px;font-weight:600;font-size:0.9rem;cursor:pointer;transition:all .2s;">Web</button>
+    </div>
+  </div>
+
+  <!-- BENTO GRID -->
+  <div id="gallery-grid" style="display:grid;grid-template-columns:repeat(12,1fr);grid-auto-rows:200px;gap:16px;grid-auto-flow:dense;">
+
+    <!-- TARJETA 1 — WEB (VIDEO). Reemplaza el bloque .media por: <video src="tu-video.mp4" autoplay muted loop playsinline ...> -->
+    <a data-card="1" data-cat="web" href="https://example.com" target="_blank" rel="noopener" data-cursor style="grid-column:span 7;grid-row:span 2;position:relative;border-radius:16px;overflow:hidden;border:1px solid #1E1E22;text-decoration:none;display:block;background:#0E0E11;transition:transform .4s cubic-bezier(0.22,1,0.36,1),border-color .3s;" style-hover="transform:translateY(-4px);border-color:#3a3a40;">
+      <div data-video class="media" style="position:absolute;inset:0;background:repeating-linear-gradient(115deg,#121216 0 18px,#0E0E11 18px 36px);overflow:hidden;">
+        <div style="position:absolute;left:0;right:0;height:30%;background:linear-gradient(180deg,rgba(215,255,62,0.14),transparent);animation:scan 4.5s linear infinite;"></div>
+        <span style="position:absolute;top:14px;left:16px;font-family:monospace;font-size:0.72rem;color:#9A9AA2;">▶ VIDEO 1920×1080 · mp4 loop · &lt;8MB</span>
+      </div>
+      <div style="position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(11,11,13,0.92));"></div>
+      <div style="position:absolute;left:22px;right:22px;bottom:20px;">
+        <span style="display:inline-block;font-family:monospace;font-size:0.7rem;color:#0B0B0D;background:#D7FF3E;padding:4px 10px;border-radius:100px;letter-spacing:0.08em;">WEB · UX/UI</span>
+        <h3 style="font-family:'Space Grotesk';font-weight:600;font-size:1.5rem;margin:12px 0 2px;color:#F5F3EE;">Plataforma Atlas</h3>
+        <span style="color:#D7FF3E;font-size:0.9rem;font-weight:500;">Ver proyecto →</span>
+      </div>
+    </a>
+
+    <!-- TARJETA 2 — LOGO (imagen 1200×900) -->
+    <a data-card="2" data-cat="logo" href="https://example.com" target="_blank" rel="noopener" data-cursor style="grid-column:span 5;grid-row:span 1;position:relative;border-radius:16px;overflow:hidden;border:1px solid #1E1E22;text-decoration:none;display:block;background:#0E0E11;transition:transform .4s cubic-bezier(0.22,1,0.36,1),border-color .3s;" style-hover="transform:translateY(-4px);border-color:#3a3a40;">
+      <div class="media" style="position:absolute;inset:0;background:repeating-linear-gradient(115deg,#121216 0 18px,#0E0E11 18px 36px);"><span style="position:absolute;top:14px;left:16px;font-family:monospace;font-size:0.72rem;color:#9A9AA2;">IMG 1200×900</span></div>
+      <div style="position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(11,11,13,0.92));"></div>
+      <div style="position:absolute;left:22px;right:22px;bottom:18px;">
+        <span style="display:inline-block;font-family:monospace;font-size:0.7rem;color:#0B0B0D;background:#D7FF3E;padding:4px 10px;border-radius:100px;letter-spacing:0.08em;">LOGO</span>
+        <h3 style="font-family:'Space Grotesk';font-weight:600;font-size:1.35rem;margin:10px 0 2px;color:#F5F3EE;">Marca Vértigo</h3>
+        <span style="color:#D7FF3E;font-size:0.9rem;font-weight:500;">Ver proyecto →</span>
+      </div>
+    </a>
+
+    <!-- TARJETA 3 — ILUSTRACIÓN (vertical 1200×1500) -->
+    <a data-card="3" data-cat="illu" href="https://example.com" target="_blank" rel="noopener" data-cursor style="grid-column:span 5;grid-row:span 2;position:relative;border-radius:16px;overflow:hidden;border:1px solid #1E1E22;text-decoration:none;display:block;background:#0E0E11;transition:transform .4s cubic-bezier(0.22,1,0.36,1),border-color .3s;" style-hover="transform:translateY(-4px);border-color:#3a3a40;">
+      <div class="media" style="position:absolute;inset:0;background:repeating-linear-gradient(115deg,#121216 0 18px,#0E0E11 18px 36px);"><span style="position:absolute;top:14px;left:16px;font-family:monospace;font-size:0.72rem;color:#9A9AA2;">IMG 1200×1500</span></div>
+      <div style="position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(11,11,13,0.92));"></div>
+      <div style="position:absolute;left:22px;right:22px;bottom:20px;">
+        <span style="display:inline-block;font-family:monospace;font-size:0.7rem;color:#0B0B0D;background:#D7FF3E;padding:4px 10px;border-radius:100px;letter-spacing:0.08em;">ILUSTRACIÓN</span>
+        <h3 style="font-family:'Space Grotesk';font-weight:600;font-size:1.5rem;margin:12px 0 2px;color:#F5F3EE;">Serie Nocturna</h3>
+        <span style="color:#D7FF3E;font-size:0.9rem;font-weight:500;">Ver proyecto →</span>
+      </div>
+    </a>
+
+    <!-- TARJETA 4 — WEB (imagen 1600×1000) -->
+    <a data-card="4" data-cat="web" href="https://example.com" target="_blank" rel="noopener" data-cursor style="grid-column:span 7;grid-row:span 1;position:relative;border-radius:16px;overflow:hidden;border:1px solid #1E1E22;text-decoration:none;display:block;background:#0E0E11;transition:transform .4s cubic-bezier(0.22,1,0.36,1),border-color .3s;" style-hover="transform:translateY(-4px);border-color:#3a3a40;">
+      <div class="media" style="position:absolute;inset:0;background:repeating-linear-gradient(115deg,#121216 0 18px,#0E0E11 18px 36px);"><span style="position:absolute;top:14px;left:16px;font-family:monospace;font-size:0.72rem;color:#9A9AA2;">IMG 1600×1000</span></div>
+      <div style="position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(11,11,13,0.92));"></div>
+      <div style="position:absolute;left:22px;right:22px;bottom:18px;">
+        <span style="display:inline-block;font-family:monospace;font-size:0.7rem;color:#0B0B0D;background:#D7FF3E;padding:4px 10px;border-radius:100px;letter-spacing:0.08em;">WEB · UX/UI</span>
+        <h3 style="font-family:'Space Grotesk';font-weight:600;font-size:1.35rem;margin:10px 0 2px;color:#F5F3EE;">Comercio Lumen</h3>
+        <span style="color:#D7FF3E;font-size:0.9rem;font-weight:500;">Ver proyecto →</span>
+      </div>
+    </a>
+
+    <!-- TARJETA 5 — LOGO -->
+    <a data-card="5" data-cat="logo" href="https://example.com" target="_blank" rel="noopener" data-cursor style="grid-column:span 6;grid-row:span 1;position:relative;border-radius:16px;overflow:hidden;border:1px solid #1E1E22;text-decoration:none;display:block;background:#0E0E11;transition:transform .4s cubic-bezier(0.22,1,0.36,1),border-color .3s;" style-hover="transform:translateY(-4px);border-color:#3a3a40;">
+      <div class="media" style="position:absolute;inset:0;background:repeating-linear-gradient(115deg,#121216 0 18px,#0E0E11 18px 36px);"><span style="position:absolute;top:14px;left:16px;font-family:monospace;font-size:0.72rem;color:#9A9AA2;">IMG 1200×900</span></div>
+      <div style="position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(11,11,13,0.92));"></div>
+      <div style="position:absolute;left:22px;right:22px;bottom:18px;">
+        <span style="display:inline-block;font-family:monospace;font-size:0.7rem;color:#0B0B0D;background:#D7FF3E;padding:4px 10px;border-radius:100px;letter-spacing:0.08em;">LOGO</span>
+        <h3 style="font-family:'Space Grotesk';font-weight:600;font-size:1.35rem;margin:10px 0 2px;color:#F5F3EE;">Identidad Kairós</h3>
+        <span style="color:#D7FF3E;font-size:0.9rem;font-weight:500;">Ver proyecto →</span>
+      </div>
+    </a>
+
+    <!-- TARJETA 6 — ILUSTRACIÓN (video alt: cámbialo a <video> si aplica) -->
+    <a data-card="6" data-cat="illu" href="https://example.com" target="_blank" rel="noopener" data-cursor style="grid-column:span 6;grid-row:span 1;position:relative;border-radius:16px;overflow:hidden;border:1px solid #1E1E22;text-decoration:none;display:block;background:#0E0E11;transition:transform .4s cubic-bezier(0.22,1,0.36,1),border-color .3s;" style-hover="transform:translateY(-4px);border-color:#3a3a40;">
+      <div class="media" style="position:absolute;inset:0;background:repeating-linear-gradient(115deg,#121216 0 18px,#0E0E11 18px 36px);"><span style="position:absolute;top:14px;left:16px;font-family:monospace;font-size:0.72rem;color:#9A9AA2;">IMG 1200×900</span></div>
+      <div style="position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(11,11,13,0.92));"></div>
+      <div style="position:absolute;left:22px;right:22px;bottom:18px;">
+        <span style="display:inline-block;font-family:monospace;font-size:0.7rem;color:#0B0B0D;background:#D7FF3E;padding:4px 10px;border-radius:100px;letter-spacing:0.08em;">ILUSTRACIÓN</span>
+        <h3 style="font-family:'Space Grotesk';font-weight:600;font-size:1.35rem;margin:10px 0 2px;color:#F5F3EE;">Cartel Eclipse</h3>
+        <span style="color:#D7FF3E;font-size:0.9rem;font-weight:500;">Ver proyecto →</span>
+      </div>
+    </a>
+  </div>
+</section>
+
+<!-- ============ SERVICIOS ============ -->
+<section id="services" style="padding:clamp(70px,11vh,140px) clamp(20px,5vw,56px);max-width:1320px;margin:0 auto;">
+  <div data-reveal style="opacity:0;transform:translateY(28px);transition:opacity .7s cubic-bezier(0.22,1,0.36,1),transform .7s cubic-bezier(0.22,1,0.36,1);margin-bottom:44px;">
+    <span style="font-family:monospace;font-size:0.8rem;color:#D7FF3E;letter-spacing:0.18em;">02 — SERVICIOS</span>
+    <h2 style="font-family:'Space Grotesk';font-weight:700;font-size:clamp(2rem,4vw,3.5rem);letter-spacing:-0.02em;margin:14px 0 0;max-width:18ch;">Tres formas de trabajar juntos</h2>
+  </div>
+  <div id="services-grid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;">
+    <div data-reveal style="opacity:0;transform:translateY(28px);transition:opacity .7s cubic-bezier(0.22,1,0.36,1) .05s,transform .7s cubic-bezier(0.22,1,0.36,1) .05s;border:1px solid #1E1E22;border-radius:18px;padding:32px;background:#0E0E11;">
+      <span style="font-family:'Space Grotesk';font-size:2.4rem;font-weight:700;color:#1E1E22;">01</span>
+      <h3 style="font-family:'Space Grotesk';font-size:1.5rem;margin:16px 0 12px;">Identidad &amp; Logos</h3>
+      <p style="color:#9A9AA2;line-height:1.65;font-size:0.98rem;margin:0;">Creamos identidades visuales únicas que representan la esencia de tu marca. Logos memorables y sistemas de identidad completos.</p>
+    </div>
+    <div data-reveal style="opacity:0;transform:translateY(28px);transition:opacity .7s cubic-bezier(0.22,1,0.36,1) .12s,transform .7s cubic-bezier(0.22,1,0.36,1) .12s;border:1px solid #1E1E22;border-radius:18px;padding:32px;background:#0E0E11;">
+      <span style="font-family:'Space Grotesk';font-size:2.4rem;font-weight:700;color:#1E1E22;">02</span>
+      <h3 style="font-family:'Space Grotesk';font-size:1.5rem;margin:16px 0 12px;">Ilustración</h3>
+      <p style="color:#9A9AA2;line-height:1.65;font-size:0.98rem;margin:0;">Ilustraciones personalizadas que comunican y conectan. Desde editorial hasta campaigns, con el estilo que tu marca necesita.</p>
+    </div>
+    <div data-reveal style="opacity:0;transform:translateY(28px);transition:opacity .7s cubic-bezier(0.22,1,0.36,1) .19s,transform .7s cubic-bezier(0.22,1,0.36,1) .19s;border:1px solid #1E1E22;border-radius:18px;padding:32px;background:#0E0E11;">
+      <span style="font-family:'Space Grotesk';font-size:2.4rem;font-weight:700;color:#1E1E22;">03</span>
+      <h3 style="font-family:'Space Grotesk';font-size:1.5rem;margin:16px 0 12px;">Diseño Web UX/UI</h3>
+      <p style="color:#9A9AA2;line-height:1.65;font-size:0.98rem;margin:0;">Webs y aplicaciones que convierte. Diseño estratégico con UX/UI que piensa en el usuario y en los resultados de tu negocio.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PRECIOS ============ -->
+<section id="pricing" style="padding:clamp(70px,11vh,140px) clamp(20px,5vw,56px);max-width:1320px;margin:0 auto;">
+  <div data-reveal style="opacity:0;transform:translateY(28px);transition:opacity .7s cubic-bezier(0.22,1,0.36,1),transform .7s cubic-bezier(0.22,1,0.36,1);margin-bottom:44px;">
+    <span style="font-family:monospace;font-size:0.8rem;color:#D7FF3E;letter-spacing:0.18em;">03 — PRECIOS</span>
+    <h2 style="font-family:'Space Grotesk';font-weight:700;font-size:clamp(2rem,4vw,3.5rem);letter-spacing:-0.02em;margin:14px 0 0;">Planes claros, sin sorpresas</h2>
+  </div>
+  <div id="pricing-grid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-items:start;">
+    <!-- Esencial -->
+    <div data-reveal style="opacity:0;transform:translateY(28px);transition:opacity .7s cubic-bezier(0.22,1,0.36,1) .05s,transform .7s cubic-bezier(0.22,1,0.36,1) .05s;border:1px solid #1E1E22;border-radius:18px;padding:34px;background:#0E0E11;">
+      <span style="font-family:monospace;font-size:0.78rem;color:#9A9AA2;letter-spacing:0.1em;">ESENCIAL</span>
+      <div style="font-family:'Space Grotesk';font-size:2.6rem;font-weight:700;margin:14px 0 4px;">490€</div>
+      <p style="color:#9A9AA2;font-size:0.9rem;margin:0 0 22px;">Para empezar con una base sólida.</p>
+      <div style="display:flex;flex-direction:column;gap:12px;margin-bottom:28px;">
+        <span style="color:#F5F3EE;font-size:0.95rem;display:flex;gap:10px;"><span style="color:#D7FF3E;">›</span>Logo principal + variantes</span>
+        <span style="color:#F5F3EE;font-size:0.95rem;display:flex;gap:10px;"><span style="color:#D7FF3E;">›</span>Paleta y tipografía</span>
+        <span style="color:#F5F3EE;font-size:0.95rem;display:flex;gap:10px;"><span style="color:#D7FF3E;">›</span>Mini guía de uso</span>
+      </div>
+      <a href="#contact" data-cursor style="display:block;text-align:center;border:1px solid #1E1E22;color:#F5F3EE;text-decoration:none;font-weight:600;padding:14px;border-radius:100px;transition:border-color .25s;" style-hover="border-color:#F5F3EE;">Empezar</a>
+    </div>
+    <!-- Pro (RECOMENDADO) -->
+    <div data-reveal style="opacity:0;transform:translateY(28px);transition:opacity .7s cubic-bezier(0.22,1,0.36,1) .12s,transform .7s cubic-bezier(0.22,1,0.36,1) .12s;border:1px solid #D7FF3E;border-radius:18px;padding:34px;background:linear-gradient(180deg,rgba(215,255,62,0.06),#0E0E11 40%);position:relative;">
+      <span style="position:absolute;top:-12px;left:34px;background:#D7FF3E;color:#0B0B0D;font-family:monospace;font-size:0.72rem;font-weight:600;padding:5px 12px;border-radius:100px;letter-spacing:0.06em;">RECOMENDADO</span>
+      <span style="font-family:monospace;font-size:0.78rem;color:#D7FF3E;letter-spacing:0.1em;">PRO</span>
+      <div style="font-family:'Space Grotesk';font-size:2.6rem;font-weight:700;margin:14px 0 4px;">1.490€</div>
+      <p style="color:#9A9AA2;font-size:0.9rem;margin:0 0 22px;">Identidad completa + presencia web.</p>
+      <div style="display:flex;flex-direction:column;gap:12px;margin-bottom:28px;">
+        <span style="color:#F5F3EE;font-size:0.95rem;display:flex;gap:10px;"><span style="color:#D7FF3E;">›</span>Todo lo de Esencial</span>
+        <span style="color:#F5F3EE;font-size:0.95rem;display:flex;gap:10px;"><span style="color:#D7FF3E;">›</span>Sistema de identidad completo</span>
+        <span style="color:#F5F3EE;font-size:0.95rem;display:flex;gap:10px;"><span style="color:#D7FF3E;">›</span>Landing page diseñada</span>
+        <span style="color:#F5F3EE;font-size:0.95rem;display:flex;gap:10px;"><span style="color:#D7FF3E;">›</span>Set de ilustraciones</span>
+      </div>
+      <a href="#contact" data-cursor data-magnetic style="display:block;text-align:center;background:#D7FF3E;color:#0B0B0D;text-decoration:none;font-weight:600;padding:14px;border-radius:100px;transition:box-shadow .25s,transform .25s;" style-hover="box-shadow:0 0 0 4px rgba(215,255,62,0.16);">Elegir Pro</a>
+    </div>
+    <!-- A medida -->
+    <div data-reveal style="opacity:0;transform:translateY(28px);transition:opacity .7s cubic-bezier(0.22,1,0.36,1) .19s,transform .7s cubic-bezier(0.22,1,0.36,1) .19s;border:1px solid #1E1E22;border-radius:18px;padding:34px;background:#0E0E11;">
+      <span style="font-family:monospace;font-size:0.78rem;color:#9A9AA2;letter-spacing:0.1em;">A MEDIDA</span>
+      <div style="font-family:'Space Grotesk';font-size:2.6rem;font-weight:700;margin:14px 0 4px;">Hablemos</div>
+      <p style="color:#9A9AA2;font-size:0.9rem;margin:0 0 22px;">Proyectos grandes y productos digitales.</p>
+      <div style="display:flex;flex-direction:column;gap:12px;margin-bottom:28px;">
+        <span style="color:#F5F3EE;font-size:0.95rem;display:flex;gap:10px;"><span style="color:#D7FF3E;">›</span>Producto web/app end-to-end</span>
+        <span style="color:#F5F3EE;font-size:0.95rem;display:flex;gap:10px;"><span style="color:#D7FF3E;">›</span>Design system a medida</span>
+        <span style="color:#F5F3EE;font-size:0.95rem;display:flex;gap:10px;"><span style="color:#D7FF3E;">›</span>Acompañamiento continuo</span>
+      </div>
+      <a href="#contact" data-cursor style="display:block;text-align:center;border:1px solid #1E1E22;color:#F5F3EE;text-decoration:none;font-weight:600;padding:14px;border-radius:100px;transition:border-color .25s;" style-hover="border-color:#F5F3EE;">Cotizar</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PRUEBA SOCIAL ============ -->
+<section style="padding:clamp(70px,11vh,140px) clamp(20px,5vw,56px);max-width:1320px;margin:0 auto;">
+  <div data-reveal style="opacity:0;transform:translateY(28px);transition:opacity .7s cubic-bezier(0.22,1,0.36,1),transform .7s cubic-bezier(0.22,1,0.36,1);margin-bottom:44px;">
+    <span style="font-family:monospace;font-size:0.8rem;color:#D7FF3E;letter-spacing:0.18em;">04 — CONFÍAN</span>
+    <h2 style="font-family:'Space Grotesk';font-weight:700;font-size:clamp(2rem,4vw,3.5rem);letter-spacing:-0.02em;margin:14px 0 0;">Lo que dicen</h2>
+  </div>
+  <div id="testi-grid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;">
+    <figure data-reveal style="opacity:0;transform:translateY(28px);transition:opacity .7s cubic-bezier(0.22,1,0.36,1) .05s,transform .7s cubic-bezier(0.22,1,0.36,1) .05s;border:1px solid #1E1E22;border-radius:18px;padding:32px;margin:0;background:#0E0E11;">
+      <span style="font-family:'Space Grotesk';font-size:3rem;color:#D7FF3E;line-height:0.5;display:block;height:24px;">“</span>
+      <blockquote style="margin:0;color:#F5F3EE;font-size:1.05rem;line-height:1.6;">Entendieron la marca en la primera reunión. El resultado nos puso por delante.</blockquote>
+      <figcaption style="margin-top:24px;color:#9A9AA2;font-size:0.9rem;">Ana Ruiz · Fundadora, Vértigo</figcaption>
+    </figure>
+    <figure data-reveal style="opacity:0;transform:translateY(28px);transition:opacity .7s cubic-bezier(0.22,1,0.36,1) .12s,transform .7s cubic-bezier(0.22,1,0.36,1) .12s;border:1px solid #1E1E22;border-radius:18px;padding:32px;margin:0;background:#0E0E11;">
+      <span style="font-family:'Space Grotesk';font-size:3rem;color:#D7FF3E;line-height:0.5;display:block;height:24px;">“</span>
+      <blockquote style="margin:0;color:#F5F3EE;font-size:1.05rem;line-height:1.6;">Rápidos, precisos y con criterio. La web convierte mucho mejor que la anterior.</blockquote>
+      <figcaption style="margin-top:24px;color:#9A9AA2;font-size:0.9rem;">Marc Solé · CEO, Lumen</figcaption>
+    </figure>
+    <figure data-reveal style="opacity:0;transform:translateY(28px);transition:opacity .7s cubic-bezier(0.22,1,0.36,1) .19s,transform .7s cubic-bezier(0.22,1,0.36,1) .19s;border:1px solid #1E1E22;border-radius:18px;padding:32px;margin:0;background:#0E0E11;">
+      <span style="font-family:'Space Grotesk';font-size:3rem;color:#D7FF3E;line-height:0.5;display:block;height:24px;">“</span>
+      <blockquote style="margin:0;color:#F5F3EE;font-size:1.05rem;line-height:1.6;">Las ilustraciones le dieron una voz propia al producto. Diferencia real.</blockquote>
+      <figcaption style="margin-top:24px;color:#9A9AA2;font-size:0.9rem;">Lía Méndez · Producto, Kairós</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ============ CONTACTO ============ -->
+<section id="contact" style="padding:clamp(70px,11vh,140px) clamp(20px,5vw,56px);max-width:1320px;margin:0 auto;">
+  <div id="contact-grid" style="display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(40px,6vw,90px);align-items:start;">
+    <div data-reveal style="opacity:0;transform:translateY(28px);transition:opacity .7s cubic-bezier(0.22,1,0.36,1),transform .7s cubic-bezier(0.22,1,0.36,1);">
+      <span style="font-family:monospace;font-size:0.8rem;color:#D7FF3E;letter-spacing:0.18em;">05 — CONTACTO</span>
+      <h2 style="font-family:'Space Grotesk';font-weight:700;font-size:clamp(2rem,4.5vw,3.8rem);letter-spacing:-0.03em;margin:14px 0 20px;line-height:1;">Cuéntanos tu<br/>proyecto.</h2>
+      <p style="color:#9A9AA2;font-size:1.05rem;line-height:1.65;max-width:38ch;">Respondemos en menos de 24h. Sin formularios eternos: lo justo para entender qué necesitas y empezar.</p>
+      <a href="mailto:contacto@4pix.studio" data-cursor style="display:inline-block;margin-top:28px;font-family:'Space Grotesk';font-size:1.3rem;color:#F5F3EE;text-decoration:none;border-bottom:2px solid #D7FF3E;padding-bottom:4px;">contacto@4pix.studio</a>
+    </div>
+
+    <!-- FORMULARIO -->
+    <sc-if value="{{ submitted }}" hint-placeholder-val="{{ false }}">
+      <div data-reveal style="opacity:0;transform:translateY(28px);transition:opacity .7s cubic-bezier(0.22,1,0.36,1),transform .7s cubic-bezier(0.22,1,0.36,1);border:1px solid #D7FF3E;border-radius:18px;padding:48px 38px;background:linear-gradient(180deg,rgba(215,255,62,0.06),#0E0E11 50%);text-align:center;min-height:300px;display:flex;flex-direction:column;align-items:center;justify-content:center;">
+        <div style="width:56px;height:56px;border-radius:50%;background:#D7FF3E;color:#0B0B0D;display:flex;align-items:center;justify-content:center;font-size:1.6rem;font-weight:700;margin-bottom:20px;">✓</div>
+        <h3 style="font-family:'Space Grotesk';font-size:1.8rem;margin:0 0 10px;">¡Mensaje enviado!</h3>
+        <p style="color:#9A9AA2;margin:0;max-width:36ch;">Gracias. Te escribimos en menos de 24 horas para hablar de tu proyecto.</p>
+      </div>
+    </sc-if>
+    <sc-if value="{{ notSubmitted }}" hint-placeholder-val="{{ true }}">
+      <form onSubmit="{{ onSubmit }}" novalidate data-reveal style="opacity:0;transform:translateY(28px);transition:opacity .7s cubic-bezier(0.22,1,0.36,1),transform .7s cubic-bezier(0.22,1,0.36,1);border:1px solid #1E1E22;border-radius:18px;padding:clamp(24px,4vw,40px);background:#0E0E11;display:flex;flex-direction:column;gap:20px;">
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <label for="f-name" style="font-size:0.85rem;color:#9A9AA2;font-weight:500;">Nombre</label>
+          <input id="f-name" type="text" ref="{{ setName }}" placeholder="Tu nombre" style="background:#0B0B0D;border:1px solid #1E1E22;border-radius:10px;padding:14px 16px;color:#F5F3EE;font-size:1rem;font-family:inherit;outline:none;transition:border-color .2s;" style-focus="border-color:#D7FF3E;" />
+          <sc-if value="{{ errName }}" hint-placeholder-val="{{ false }}"><span style="color:#D7FF3E;font-size:0.82rem;">Escribe tu nombre.</span></sc-if>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <label for="f-email" style="font-size:0.85rem;color:#9A9AA2;font-weight:500;">Email</label>
+          <input id="f-email" type="email" ref="{{ setEmail }}" placeholder="tucorreo@email.com" style="background:#0B0B0D;border:1px solid #1E1E22;border-radius:10px;padding:14px 16px;color:#F5F3EE;font-size:1rem;font-family:inherit;outline:none;transition:border-color .2s;" style-focus="border-color:#D7FF3E;" />
+          <sc-if value="{{ errEmail }}" hint-placeholder-val="{{ false }}"><span style="color:#D7FF3E;font-size:0.82rem;">Introduce un email válido.</span></sc-if>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <label for="f-type" style="font-size:0.85rem;color:#9A9AA2;font-weight:500;">Tipo de proyecto</label>
+          <select id="f-type" ref="{{ setType }}" style="background:#0B0B0D;border:1px solid #1E1E22;border-radius:10px;padding:14px 16px;color:#F5F3EE;font-size:1rem;font-family:inherit;outline:none;transition:border-color .2s;" style-focus="border-color:#D7FF3E;">
+            <option value="logo">Logo / Identidad</option>
+            <option value="illu">Ilustración</option>
+            <option value="web">Diseño Web UX/UI</option>
+            <option value="otro">Otro</option>
+          </select>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <label for="f-msg" style="font-size:0.85rem;color:#9A9AA2;font-weight:500;">Mensaje</label>
+          <textarea id="f-msg" ref="{{ setMsg }}" rows="4" placeholder="Cuéntanos brevemente qué necesitas…" style="background:#0B0B0D;border:1px solid #1E1E22;border-radius:10px;padding:14px 16px;color:#F5F3EE;font-size:1rem;font-family:inherit;outline:none;resize:vertical;transition:border-color .2s;" style-focus="border-color:#D7FF3E;"></textarea>
+          <sc-if value="{{ errMsg }}" hint-placeholder-val="{{ false }}"><span style="color:#D7FF3E;font-size:0.82rem;">Escribe un mensaje.</span></sc-if>
+        </div>
+        <button type="submit" data-cursor data-magnetic style="background:#D7FF3E;color:#0B0B0D;border:none;border-radius:100px;padding:16px;font-weight:600;font-size:1rem;font-family:inherit;cursor:pointer;transition:box-shadow .25s,transform .25s;" style-hover="box-shadow:0 0 0 4px rgba(215,255,62,0.16);">Enviar mensaje →</button>
+      </form>
+    </sc-if>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer style="border-top:1px solid #1E1E22;padding:clamp(48px,7vh,80px) clamp(20px,5vw,56px) 48px;max-width:1320px;margin:0 auto;">
+  <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:40px;align-items:flex-start;">
+    <div>
+      <a href="#top" style="font-family:'Space Grotesk';font-weight:700;font-size:1.6rem;color:#F5F3EE;text-decoration:none;display:flex;align-items:center;gap:10px;">
+        <span style="width:11px;height:11px;background:#D7FF3E;border-radius:2px;display:inline-block;transform:rotate(45deg);"></span>4PIX
+      </a>
+      <p style="color:#9A9AA2;margin:16px 0 0;max-width:34ch;font-size:0.95rem;">Diseño que hace que te elijan.</p>
+    </div>
+    <div style="display:flex;gap:48px;flex-wrap:wrap;">
+      <div style="display:flex;flex-direction:column;gap:12px;">
+        <span style="font-family:monospace;font-size:0.74rem;color:#9A9AA2;letter-spacing:0.1em;">REDES</span>
+        <a href="#" data-cursor style="color:#F5F3EE;text-decoration:none;font-size:0.95rem;transition:color .2s;" style-hover="color:#D7FF3E;">Instagram</a>
+        <a href="#" data-cursor style="color:#F5F3EE;text-decoration:none;font-size:0.95rem;transition:color .2s;" style-hover="color:#D7FF3E;">Behance</a>
+        <a href="#" data-cursor style="color:#F5F3EE;text-decoration:none;font-size:0.95rem;transition:color .2s;" style-hover="color:#D7FF3E;">LinkedIn</a>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:12px;">
+        <span style="font-family:monospace;font-size:0.74rem;color:#9A9AA2;letter-spacing:0.1em;">CONTACTO</span>
+        <a href="mailto:contacto@4pix.studio" data-cursor style="color:#F5F3EE;text-decoration:none;font-size:0.95rem;transition:color .2s;" style-hover="color:#D7FF3E;">contacto@4pix.studio</a>
+        <a href="#contact" data-cursor style="color:#F5F3EE;text-decoration:none;font-size:0.95rem;transition:color .2s;" style-hover="color:#D7FF3E;">Hablemos →</a>
+      </div>
+    </div>
+  </div>
+  <div style="border-top:1px solid #1E1E22;margin-top:48px;padding-top:24px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;color:#9A9AA2;font-size:0.82rem;">
+    <span>© 2024 4PIX Studio. Todos los derechos reservados.</span>
+    <span style="font-family:monospace;">DISEÑADO PARA QUE TE ELIJAN</span>
+  </div>
+</footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { menuOpen: false, submitted: false, errName: false, errEmail: false, errMsg: false };
+
+  // refs del formulario
+  setName = (el) => { this.nameEl = el; };
+  setEmail = (el) => { this.emailEl = el; };
+  setType = (el) => { this.typeEl = el; };
+  setMsg = (el) => { this.msgEl = el; };
+
+  toggleMenu = () => this.setState(s => ({ menuOpen: !s.menuOpen }));
+  closeMenu = () => this.setState({ menuOpen: false });
+
+  // FILTRO de galería — DOM directo, no re-render (paint instantáneo)
+  filter = (e) => {
+    const cat = e.currentTarget.dataset.cat;
+    const root = e.currentTarget.closest('section') || document;
+    root.querySelectorAll('[data-filter-btn]').forEach(b => {
+      const active = b.dataset.cat === cat;
+      b.style.background = active ? '#D7FF3E' : 'transparent';
+      b.style.color = active ? '#0B0B0D' : '#9A9AA2';
+      b.style.borderColor = active ? '#D7FF3E' : '#1E1E22';
+    });
+    root.querySelectorAll('[data-card]').forEach(card => {
+      const show = cat === 'all' || card.dataset.cat === cat;
+      if (show) {
+        card.style.display = 'block';
+        card.style.animation = 'heroIn .5s cubic-bezier(0.22,1,0.36,1) both';
+      } else {
+        card.style.display = 'none';
+      }
+    });
+  };
+
+  onSubmit = (e) => {
+    e.preventDefault();
+    const name = (this.nameEl && this.nameEl.value || '').trim();
+    const email = (this.emailEl && this.emailEl.value || '').trim();
+    const msg = (this.msgEl && this.msgEl.value || '').trim();
+    const errName = !name;
+    const errEmail = !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+    const errMsg = !msg;
+    if (errName || errEmail || errMsg) {
+      this.setState({ errName, errEmail, errMsg });
+      return;
+    }
+    this.setState({ submitted: true, errName: false, errEmail: false, errMsg: false });
+  };
+
+  componentDidMount() {
+    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // --- Scroll reveals ---
+    this._revealed = new WeakSet();
+    if (reduce || !('IntersectionObserver' in window)) {
+      document.querySelectorAll('[data-reveal]').forEach(el => { el.style.opacity = '1'; el.style.transform = 'none'; });
+    } else {
+      this._io = new IntersectionObserver((entries) => {
+        entries.forEach(en => {
+          if (en.isIntersecting) {
+            en.target.style.opacity = '1';
+            en.target.style.transform = 'none';
+            this._io.unobserve(en.target);
+          }
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+      this._observe = () => document.querySelectorAll('[data-reveal]').forEach(el => {
+        if (!this._revealed.has(el)) { this._revealed.add(el); this._io.observe(el); }
+      });
+      this._observe();
+      // Seguridad: revelar todo tras 3s aunque falle el observer
+      this._safety = setTimeout(() => document.querySelectorAll('[data-reveal]').forEach(el => { el.style.opacity = '1'; el.style.transform = 'none'; }), 3000);
+    }
+
+    if (reduce) return;
+
+    // --- Cursor personalizado ---
+    const dot = document.getElementById('cursor-dot');
+    if (dot && window.matchMedia('(pointer:fine)').matches) {
+      let x = 0, y = 0, cx = 0, cy = 0, raf;
+      const loop = () => { cx += (x - cx) * 0.25; cy += (y - cy) * 0.25; dot.style.transform = `translate(${cx}px,${cy}px) translate(-50%,-50%)`; raf = requestAnimationFrame(loop); };
+      this._move = (e) => { x = e.clientX; y = e.clientY; dot.style.opacity = '1'; };
+      this._over = (e) => {
+        const hit = e.target.closest('[data-cursor],a,button');
+        if (hit) { dot.style.width = '34px'; dot.style.height = '34px'; dot.style.background = 'transparent'; dot.style.border = '1.5px solid #D7FF3E'; }
+        else { dot.style.width = '8px'; dot.style.height = '8px'; dot.style.background = '#D7FF3E'; dot.style.border = 'none'; }
+      };
+      this._leave = () => { dot.style.opacity = '0'; };
+      window.addEventListener('mousemove', this._move);
+      window.addEventListener('mouseover', this._over);
+      document.addEventListener('mouseleave', this._leave);
+      loop();
+      this._cancelRaf = () => cancelAnimationFrame(raf);
+    }
+
+    // --- Botones magnéticos ---
+    this._magnets = [];
+    document.querySelectorAll('[data-magnetic]').forEach(btn => {
+      const onMove = (e) => {
+        const r = btn.getBoundingClientRect();
+        const mx = e.clientX - (r.left + r.width / 2);
+        const my = e.clientY - (r.top + r.height / 2);
+        btn.style.transform = `translate(${mx * 0.28}px, ${my * 0.4}px)`;
+      };
+      const onLeave = () => { btn.style.transform = 'translate(0,0)'; };
+      btn.addEventListener('mousemove', onMove);
+      btn.addEventListener('mouseleave', onLeave);
+      this._magnets.push([btn, onMove, onLeave]);
+    });
+
+    // --- Parallax sutil del hero ---
+    this._parallaxEls = [...document.querySelectorAll('[data-parallax]')];
+    this._scroll = () => {
+      const y = window.scrollY;
+      this._parallaxEls.forEach(el => { el.style.transform = `translateY(${y * parseFloat(el.dataset.parallax)}px)`; });
+    };
+    window.addEventListener('scroll', this._scroll, { passive: true });
+  }
+
+  componentDidUpdate() {
+    if (this._observe) this._observe();
+  }
+
+  componentWillUnmount() {
+    if (this._io) this._io.disconnect();
+    if (this._safety) clearTimeout(this._safety);
+    if (this._cancelRaf) this._cancelRaf();
+    if (this._move) window.removeEventListener('mousemove', this._move);
+    if (this._over) window.removeEventListener('mouseover', this._over);
+    if (this._leave) document.removeEventListener('mouseleave', this._leave);
+    if (this._scroll) window.removeEventListener('scroll', this._scroll);
+    if (this._magnets) this._magnets.forEach(([b, m, l]) => { b.removeEventListener('mousemove', m); b.removeEventListener('mouseleave', l); });
+  }
+
+  renderVals() {
+    return {
+      menuOpen: this.state.menuOpen,
+      toggleMenu: this.toggleMenu,
+      closeMenu: this.closeMenu,
+      filter: this.filter,
+      onSubmit: this.onSubmit,
+      submitted: this.state.submitted,
+      notSubmitted: !this.state.submitted,
+      errName: this.state.errName,
+      errEmail: this.state.errEmail,
+      errMsg: this.state.errMsg,
+      setName: this.setName,
+      setEmail: this.setEmail,
+      setType: this.setType,
+      setMsg: this.setMsg,
+      year: new Date().getFullYear()
+    };
+  }
+}
+</script>
+</body>
+</html>
